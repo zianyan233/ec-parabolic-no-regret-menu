@@ -1,5 +1,7 @@
 # A Pareto-optimal no-regret menu with a larger minimum face
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25745755)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Arunachaleswaran, Collina and Schneider, EC 2024, full version p. 16, Conjecture 4.7](https://arxiv.org/pdf/2402.09549v1#page=16). Negative answer to the extension of Theorem 4.1: a three-by-three no-regret menu has a strictly larger minimum face than the no-swap-regret menu, yet every weakly improving asymptotic menu equals it. Uses learner-favorable ties and the payoff direction of Definition 2.1. Section 5 distinguishes literal variants. No priority claim.
