@@ -1,0 +1,15 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MenuArc.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.Example.exampleShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.Example.menuNR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.Example.lowest_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.Example.capAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MenuArc.Example.noImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

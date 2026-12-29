@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.45in}
+\setlength{\oddsidemargin}{.025in}
+\setlength{\textheight}{9.26in}
+\setlength{\topmargin}{-.73in}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\BR}{\operatorname{BR}}
+\title{\vspace{-1.7em}A Pareto-optimal no-regret menu\\with a larger minimum face}
+\author{Yuanhongde Wang}
+\date{Research preprint\vspace{-.6em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Arunachaleswaran, Collina and Schneider characterized Pareto-optimal
+polytopal no-regret menus by equality of their minimum faces with that
+of the no-swap-regret menu. We disprove the proposed extension to
+arbitrary menus. In a three-by-three game every learner action is a
+strict best response somewhere. A parabolic arc adds a minimum-payoff
+profile that violates a swap constraint. Any weak improvement must retain
+each positive point of the arc and hence its endpoint. In contrast, for
+every finite sampling of the arc that includes both endpoints, removing
+the zero endpoint strictly improves the sampled menu.
+\end{abstract}
+
+\section{Question and conventions}
+Consider the full-information model of Arunachaleswaran, Collina
+and Schneider \cite{acs}. A learner knows its own payoff matrix $L$,
+but not the optimizer's matrix $w$, both with entries in $[-1,1]$.
+The learner commits to a horizon-dependent rule mapping past optimizer
+mixtures to its next mixture. Play within a round is simultaneous;
+both mixtures are observed. A correlated profile $q$ is a probability
+matrix on row--column pairs; write $L(q)$ and $w(q)$ for expectations.
+The optimizer plays rows, the learner columns.
+
+For horizon $T$ take the convex hull of all achievable averages of
+$x_t\otimes y_t$, the product laws of the two mixtures. Its Hausdorff
+limit, when it exists, is the asymptotic menu. For a menu $S$ put
+\[
+ h_S(w)=\max_{q\in S}w(q),\qquad
+ V_S(w)=\max\{L(q):q\in S,\ w(q)=h_S(w)\}.
+\]
+Thus ties favor the learner. A weak improvement $K$ over $S$ satisfies
+$V_K(w)\ge V_S(w)$ for every $w$; dominance also requires strict
+inequality for some $w$. Our conclusion excludes even a different
+weak improvement, so also excludes strict gain on a positive-measure
+set. All real linear tests may be used: divide a matrix by the larger
+of one and its largest absolute entry. This does not change the winners.
+
+Let $C$ be the no-swap-regret menu and write $S^-$ for the minimizers
+of $L$ in $S$. Theorem 4.1 of \cite{acs} says that a polytopal no-regret
+menu $S$ is Pareto-optimal exactly when $S^-=C^-$. Conjecture 4.7
+(full version, p.~16) asks for the same equivalence without polytopality.
+The sufficient direction is already proved there. We disprove necessity.
+
+\begin{theorem}\label{thm}
+For the learner payoff matrix
+\[
+\begin{array}{c|rrr}
+ L&A&B&C_0\\\hline
+ 1&1&-1/2&-1\\
+ 2&-1&1/2&-1\\
+ 3&1/2&1/2&3/4
+\end{array}
+\]
+there is a no-regret asymptotic menu $M$ with $C^-\subsetneq M^-$.
+For every asymptotic menu $K$, if $V_K(w)\ge V_M(w)$ for all
+optimizer payoffs, then $K=M$.
+\end{theorem}
+
+\noindent
+Here $C_0$ names a column, not the set $C$. Each row uniquely
+incentivizes its corresponding column. The unique learner maximum
+is $1A$. In particular both regularity assumptions in \cite[\S2]{acs}
+hold. No informational, algorithmic or regret restriction is imposed on
+the competitor beyond being an asymptotic menu in that model.
+
+\paragraph{Reading the question.}
+We follow Definition 2.1, the proof of Lemma 4.2 and the authors'
+subsequent account \cite[\S3.1]{survey}. In the public version
+of \cite{acs}, Definition 3.2 reverses the payoff comparison, and
+the display in Conjecture 4.7 prints $C$ rather than $C^-$ on the
+right. The paragraph just above that display and Theorem 4.1 specify
+the minimum-face question. Section~\ref{sec:checks} treats the literal
+alternatives separately.
+
+\section{What a valid competitor must contain}
+For a profile $q$ let $x(q)$ be its row marginal. No external regret
+at $q$ means
+\begin{equation}\label{nr}
+ L(q)\ge L(x(q)\otimes j)\qquad\text{for every column }j,
+\end{equation}
+where pure actions also denote point masses. In $C$ we require
+for every pair $j,k$ that
+$\sum_i q_{ij}(L_{ij}-L_{ik})\ge0$.
+This is equivalent to $C$ being the convex hull of all
+$x\otimes j$ with $j\in\BR(x)$, the learner best replies:
+condition on each positive column, and conversely use linearity.
+In particular $C$ satisfies \eqref{nr}. Write $N$ for the polytope
+defined by \eqref{nr} in the simplex.
+
+We use the menu characterization of \cite[Theorem 3.3 and
+Lemmas 3.7--3.8]{acs}. Here are the details needed in this game.
+A valid menu is compact convex and contains some $x\otimes y$ for
+every $x$: repeat $x$ and extract a convergent subsequence of the
+average replies. If $K\subseteq N$, this forces $C\subseteq K$.
+Indeed, at a unique best reply $j$, \eqref{nr} forces $y=j$.
+If $j$ ties, mix $x$ by an arbitrarily small positive amount with
+the pure row uniquely incentivizing $j$; then use closedness.
+This argument applies to $K$ only \emph{after} containment in $N$
+has been established.
+
+\paragraph{Realizability check.}
+For completeness, every closed convex $S$ with $C\subseteq S$
+inside the simplex is attainable here. As a fallback rule, project
+the current average $q$ onto $S$, obtaining $z$. With $r=q-z$,
+for every row mixture $x$ some column $j$ satisfies
+$\langle r,x\otimes j-z\rangle\le0$, by projection and the best-reply
+description of $C$. Finite minimax gives a single learner mixture
+working for every $x$. Start arbitrarily. Comparing the next average
+to $z$ and expanding the square gives
+$(k+1)^2 d_{k+1}^2\le k^2d_k^2+2$ for Euclidean distance to $S$
+after $k$ rounds, since the squared simplex diameter is two.
+Thus the cumulative discrepancy is at most $\sqrt{2k}$.
+
+To attain all of $S$, let the first row mixture encode a member $z$
+of a finite $1/T$-net in $S$ (use distinct mixtures, with a default).
+Ignore the first payoff for scheduling. At scheduled step $k$
+choose a cell $j$ with previous count less than $kz_j$; one exists
+by summation. Both players are prescribed its pure components.
+By induction every count exceeds its target by at most one,
+so every deficit is at most eight. Thus every compliant prefix
+has bounded cumulative discrepancy from its target. On the first
+observed deviation restart the fallback on the following round.
+The code round and the deviation cost only constant discrepancy.
+By convexity every average, and then the entire hull, is within
+$O(T^{-1/2})$ of $S$; compliance approximates every net point
+within $O(1/T)$. This proves convergence and, when $S\subseteq N$,
+uniform $O(\sqrt T)$ external regret by the linear inequalities
+\eqref{nr}. This construction uses observation of mixtures, not
+access to the opponent's payoff matrix.
+
+\section{A parabolic extension}
+Use the rescaled height $u=4L/3$ and the linear test
+$v(q)=2q_{1C_0}/3-q_{3C_0}/6$.
+On $C$ one has
+\begin{equation}\label{core}
+ u\ge0,\qquad v\le0.
+\end{equation}
+Indeed the fixed mixture $A:B=1:2$ pays $(0,0,1/2)$, giving
+the first inequality by \eqref{nr}. Replacing just $C_0$ by this
+mixture gives $q_{1C_0}+q_{2C_0}\le q_{3C_0}/4$ by the swap constraints.
+The profile equally splitting $1A$ and $2A$ belongs to $C$ and has
+$u=v=0$.
+
+For $0\le t\le1/5$ take the profile
+\[
+ p(t)=\frac12
+ \begin{pmatrix}
+ 1-3t&0&3t\\
+ 0&4t+t^2&1-4t-t^2\\
+ 0&0&0
+ \end{pmatrix},
+ \qquad M=\co\big(C\cup p([0,1/5])\big).
+\]
+The last nonzero entry is at least $1/25$ before division by two.
+The row marginal is $(1/2,1/2,0)$, for which the best fixed
+payoff is zero. Substitution gives
+\begin{equation}\label{arc}
+ u(p(t))=t^2,\qquad v(p(t))=t.
+\end{equation}
+Hence $M\subseteq N$. The hull is compact by finite-dimensional
+Carath\'eodory: at most nine generators suffice in the probability
+hyperplane, so it is a continuous image of a compact product.
+The preceding construction applies. Both minimum heights are zero,
+but $p(0)\notin C$: switching $C_0$ to $B$ gains $3/4$ in expectation.
+In fact $M^-=\co(C^-\cup\{p(0)\})$.
+
+\section{Why the extra minimum cannot be removed}
+\begin{lemma}\label{gap}
+If $K$ weakly improves $M$, then for every real test $w$ the difference
+$h_M(w+ru)-h_K(w+ru)$ is nonincreasing in $r$.
+\end{lemma}
+\begin{proof}
+Write $F,G$ for the two supports along the line and $f,g$ for the
+heights of their learner-favorable winners. Thus $f\le g$.
+For $d>0$, testing the right winner at the left objective for $M$,
+and the left winner at the right objective for $K$, gives
+\[
+ (F-G)(r+d)-(F-G)(r)
+ \le d\big(f(r+d)-g(r)\big)
+ \le d\big(f(r+d)-f(r)\big).
+\]
+Sum over $n$ equal steps on $[a,b]$. The bound becomes
+$(b-a)(f(b)-f(a))/n$, which tends to zero. No smoothness or
+uniqueness along the line is required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+First $K\subseteq M$. Indeed for any $w$ the cell $1A$ maximizes
+$w+ru$ over the entire simplex for all sufficiently large $r$,
+since its height strictly exceeds that of each other cell.
+It belongs to $C\subset M$. The support difference is therefore
+nonnegative there and, by Lemma~\ref{gap}, at zero. Separation
+gives the inclusion. Now $K\subseteq N$, so the response argument
+forces $C\subseteq K$.
+
+Fix $s\in(0,1/5]$. Consider the same support difference with
+$w=2sv$. For $r=-n$, $n\ge1$, it lies between zero and $s^2/n$:
+$K$ contains the zero-height, zero-test profile of \eqref{core},
+the core gives at most zero, and on the arc
+\[
+ 2st-nt^2=s^2/n-n(t-s/n)^2.
+\]
+By monotonicity the difference at $r=-1$ is zero. Yet $2sv-u$
+has a unique maximizer in $M$, namely $p(s)$: on the core it is
+nonpositive and on the arc it is $s^2-(t-s)^2$. A convex combination
+can tie only if all its positive terms maximize. Attainment in $K$
+therefore forces $p(s)\in K$. Taking $s\downarrow0$ gives $p(0)\in K$.
+Convexity yields $M\subseteq K$, as required.
+\end{proof}
+
+\section{Checks and scope}\label{sec:checks}
+\begin{proposition}
+$M$ is not polytopal. Replacing the arc by any finite sample
+containing both endpoints gives a Pareto-dominated no-regret menu.
+\end{proposition}
+\begin{proof}
+The positive arc gives infinitely many distinct exposed points.
+In the sampled hull delete the generator $p(0)$ and keep the core.
+This is still a valid no-regret menu. Whenever an old winning
+generator other than $p(0)$ exists, the best winning height is
+unchanged, since $p(0)$ has minimum height. Otherwise the height
+cannot decrease. For strictness take $q\mapsto q_{2C_0}+2v(q)$.
+On $C$ this is at most $1/4$ by the swap bound; on the arc it is
+$(1-t^2)/2$. The unique winning parameter changes from zero to
+the smallest positive sample, increasing height strictly.
+\end{proof}
+
+\paragraph{Comparison.}
+The vertex-deletion argument of \cite[pp.~15--16]{acs} thus works
+on every such discretization, but fails in the limit. Mere failure
+of deletion would not prove optimality. The support comparison
+prevents a simultaneous replacement of an entire neighborhood,
+even by a nonpolytopal competitor. Our menu strictly contains
+the valid menu $C$, so the inclusion-minimality criterion in
+\cite[Theorem 3.1]{survey} does not apply. Pareto optimality of
+no-profile-swap-regret learning \cite[Theorem 12]{swap} gives
+advantages for that benchmark against particular optimizer types,
+not uniform dominance over this larger menu. Maximization in
+expectation over a specified type distribution \cite{unknown}
+is a different objective.
+
+\paragraph{Literal readings of the public text.}
+Keeping the payoff direction but comparing with all of $C$ still
+gives a false equivalence by Theorem~\ref{thm}. If only the comparison
+direction is reversed, take $S=C$ and adjoin the minimum-payoff
+cell $1C_0$ by convex hull. The enlarged menu never gives higher
+learner payoff and gives strictly less for $w=-L$; thus under the
+reversed convention $C$ is not optimal despite equality of minimum
+faces. Finally, if both displays are taken literally, a two-row
+one-column game with payoffs $0,1$ has just one possible menu, the
+whole simplex. It is optimal under either ordering, but its minimum
+face is not the whole no-swap-regret menu. These textual distinctions
+are not used to obtain the three-by-three counterexample.
+
+\paragraph{Verification boundary.}
+\texttt{Key.lean} checks the mesh comparison, separation argument,
+unique exposure, forcing and closure at the endpoint. For the concrete
+matrix it checks the swap inequalities imply the core bounds, external
+regret on the entire hull, an extra minimum, and the eventual pure
+maximum. The theorem \texttt{noImprovement} assumes $M$ closed, $K$ a closed
+convex set of laws, ordered maximizing selections and
+$K\subseteq N\Rightarrow C\subseteq K$. Compactness, the response
+argument, passage from bounded tests and favorable ties to selections,
+realization, sampling and textual variants are on paper.
+We do not classify high-regret menus or claim priority.
+
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{1pt}
+\bibitem{acs} E. R. Arunachaleswaran, N. Collina and J. Schneider.
+\href{https://doi.org/10.1145/3670865.3673517}{Pareto-Optimal Algorithms for Learning in Games}.
+ACM EC 2024, 490--510.
+\href{https://arxiv.org/pdf/2402.09549v1\#page=16}{Full version, Conjecture 4.7, p.~16}.
+\bibitem{survey} E. R. Arunachaleswaran, N. Collina, Y. Mansour, M. Mohri,
+B. Sivan and J. Schneider.
+\href{https://www.sigecom.org/exchanges/volume_23/2/issue.pdf\#page=74}{Menus: A Framework for Learning Against Strategic Opponents}.
+ACM SIGecom Exchanges 23(2), 66--75 (2026).
+\bibitem{swap} E. R. Arunachaleswaran, N. Collina, Y. Mansour, M. Mohri,
+J. Schneider and B. Sivan.
+\href{https://doi.org/10.1145/3736252.3742511}{Swap Regret and Correlated Equilibria Beyond Normal-Form Games}.
+ACM EC 2025, 130--157.
+\href{https://cs.nyu.edu/\string~mohri/pub/pswap.pdf\#page=15}{Full version, \S3.2.3}.
+\bibitem{unknown} E. R. Arunachaleswaran, N. Collina and J. Schneider.
+\href{https://doi.org/10.1145/3736252.3742575}{Learning to Play Against Unknown Opponents}.
+ACM EC 2025. \href{https://arxiv.org/pdf/2412.18297\#page=4}{Full version, p.~4}.
+\end{thebibliography}
+\end{document}

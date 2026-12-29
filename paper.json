@@ -1,0 +1,28 @@
+{
+  "title": "A Pareto-optimal no-regret menu with a larger minimum face",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0 and pinned Mathlib; 12 standard-axiom checks. The mesh comparison, containment, exposure, forcing, endpoint, concrete regret constraints, extra minimum and conditional menu equality are checked. Closedness of the constructed hull, the response-to-core implication, model and tie bridges, realization, sampling and literal variants are on paper.",
+  "problemSources": [
+    {
+      "label": "ACM EC 2024, 490–510 · Pareto-Optimal Algorithms for Learning in Games",
+      "url": "https://doi.org/10.1145/3670865.3673517"
+    },
+    {
+      "label": "Author version §4.3, p. 16, Conjecture 4.7; Theorem 4.1 on p. 12",
+      "url": "https://arxiv.org/pdf/2402.09549v1#page=16"
+    },
+    {
+      "label": "Menus: A Framework for Learning Against Strategic Opponents · SIGecom Exchanges 23(2), §3.1",
+      "url": "https://www.sigecom.org/exchanges/volume_23/2/issue.pdf#page=74"
+    }
+  ],
+  "scope": "[Arunachaleswaran, Collina and Schneider, EC 2024, full version p. 16, Conjecture 4.7](https://arxiv.org/pdf/2402.09549v1#page=16). Negative answer to the extension of Theorem 4.1: a three-by-three no-regret menu has a strictly larger minimum face than the no-swap-regret menu, yet every weakly improving asymptotic menu equals it. Uses learner-favorable ties and the payoff direction of Definition 2.1. Section 5 distinguishes literal variants. No priority claim."
+}
